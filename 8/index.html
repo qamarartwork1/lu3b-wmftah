@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FDF6E9">
+<title>حرف الباء - لعبة ومفتاح</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#FDF6E9;color:#002446;
+    font-family:"Noto Naskh Arabic","Geeza Pro","Al Nile","Segoe UI",Tahoma,serif}
+  body{min-height:100svh;display:flex;flex-direction:column;align-items:center;
+    padding:14px 16px calc(16px + env(safe-area-inset-bottom));gap:0}
+  .brand{font-size:13px;color:#08596E;letter-spacing:.02em;opacity:.85}
+  h1{font-size:22px;margin:6px 0 2px;font-weight:700}
+  .sub{font-size:14px;color:#5B6E79;margin:0 0 10px}
+  .ring{width:min(44vw,158px);height:min(44vw,158px);border-radius:50%;background:#fff;
+    border:3px solid #F4C746;display:grid;place-items:center;overflow:hidden;
+    box-shadow:0 2px 0 rgba(0,36,70,.06);flex:0 0 auto}
+  .ring span{font-size:min(33vw,116px);line-height:1;color:#002446;font-weight:700;
+    padding-bottom:.1em;white-space:nowrap}
+  .words{width:100%;max-width:430px;margin:12px 0 0;display:grid;
+    grid-template-columns:repeat(3,1fr);gap:7px}
+  .w{background:#fff;border:1px solid #E8D9B8;border-radius:12px;
+    padding:9px 3px;text-align:center;font-size:clamp(14px,4.3vw,19px);font-weight:700;
+    color:#002446;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .w.hero{grid-column:1 / -1;background:#FDF6E9;border-color:#F4C746;
+    font-size:clamp(22px,7vw,30px);padding:10px 6px}
+  .play{margin-top:14px;width:min(38vw,120px);height:min(38vw,120px);border-radius:50%;
+    border:0;background:#08596E;color:#fff;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;
+    box-shadow:0 6px 0 #054252;transition:transform .06s ease,box-shadow .06s ease;
+    font-family:inherit;font-size:16px;font-weight:700}
+  .play:active{transform:translateY(4px);box-shadow:0 2px 0 #054252}
+  .play svg{width:38%;height:38%;fill:#fff}
+  .hint{margin-top:10px;font-size:13px;color:#5B6E79}
+  .foot{margin-top:auto;padding-top:12px;font-size:11px;color:#93A2AB}
+</style>
+</head>
+<body>
+  <div class="brand">لعبة ومفتاح</div>
+  <h1>حرف الباء</h1>
+  <p class="sub">اسمع الحرف وكلماته</p>
+  <div class="ring"><span>ب</span></div>
+  <div class="words">
+    <div class="w hero">بَطّة</div>
+    <div class="w">بَاب</div>
+    <div class="w">بَيْت</div>
+    <div class="w">بَقَرَة</div>
+  </div>
+  <button class="play" id="play" type="button" aria-label="اسمع الحرف وكلماته">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <span id="lbl">اسمع</span>
+  </button>
+  <div class="hint">اضغط الزر، وردّد بعد كل كلمة</div>
+  <div class="foot">صفحة 8 من 40</div>
+  <audio id="a" src="a.mp3" preload="auto" playsinline></audio>
+<script>
+(function(){
+  var a=document.getElementById('a'), b=document.getElementById('play'), l=document.getElementById('lbl');
+  b.addEventListener('click',function(){
+    try{ a.pause(); a.currentTime=0; }catch(e){}
+    var p=a.play();
+    if(p&&p.catch){ p.catch(function(){ l.textContent='حاول ثانية'; }); }
+  });
+  a.addEventListener('play',function(){ l.textContent='يعيد'; });
+  a.addEventListener('ended',function(){ l.textContent='اسمع تاني'; });
+})();
+</script>
+</body>
+</html>
